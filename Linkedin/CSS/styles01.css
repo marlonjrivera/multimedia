@@ -1,0 +1,223 @@
+:root {
+  --bg: #fdfdfd;
+  --card: #ffffff;
+  --muted: #333333;
+  --accent: #B22222;
+  --accent-dark: #8B1A1A;
+  --radius: 12px;
+  --max-width: 1100px;
+  --shadow: 0 6px 24px rgba(0,0,0,0.08);
+  --font-title: "Merriweather", serif; 
+  --font-body: "Roboto", sans-serif; 
+}
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  height: 100%;
+}
+body { 
+  font-family: var(--font-body);  
+  background: var(--bg);        
+  color: #111827;             
+  line-height: 1.6;               
+} 
+h1, h2, h3 { 
+  font-family: var(--font-title); 
+  color: var(--accent);        
+}
+.container {
+  max-width: var(--max-width);
+  margin: 40px auto;
+  padding: 24px;
+}
+.profile-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+/* Columna izquierda */
+.profile-aside { 
+  border-right: 1px dashed rgba(0,0,0,0.1); 
+  padding-right: 20px; 
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center; 
+} 
+.avatar { 
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid rgba(178,34,34,0.2);
+} 
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+} 
+/* Columna derecha */
+.contact-info {
+  text-align: center;             
+  display: flex;
+  flex-direction: column;
+  align-items: center;             
+}
+.contact-info h1 {
+  font-size: 1.5rem;
+  margin: 6px 0;
+}
+.contact-info .headline {
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+/* 📌 Datos de contacto alineados a la izquierda */
+.meta {
+  list-style: none;
+  font-size: 0.95rem;
+  color: var(--muted);
+  padding: 0;
+  text-align: left;             
+  width: 100%;
+}
+.meta li {
+  margin: 6px 0;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;  
+}
+.meta .label {
+  font-weight: 600;
+  color: #111827;
+}
+/* Habilidades */
+.skills {
+  text-align: center;              
+}
+.skills h2 {
+  font-size: 1rem;
+  margin-bottom: 8px
+}
+.skills ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;             
+  padding: 0;
+}
+.skills li { 
+  background: linear-gradient(90deg, rgba(178,34,34,0.06), transparent);
+  padding: 8px;
+  border-radius: 8px;
+  position: relative;
+  width: 80%;                       
+}
+.skills li::before { 
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: linear-gradient(90deg,#B22222,#d64545);
+  opacity: 0.2;
+}
+.skills li[data-level="90"]::before {width: 90%}
+.skills li[data-level="85"]::before {width: 85%}
+.skills li[data-level="80"]::before {width: 80%}
+.skills li[data-level="75"]::before {width: 75%}
+.skills li[data-level="70"]::before {width: 70%}
+.skills li span {
+  position: relative;
+  z-index: 1
+}
+.profile-main{ 
+padding-left:16px;                 
+/* Separación del borde */ 
+display:flex;flex-direction:column;gap:18px; /* Distribución vertical 
+*/ 
+} 
+.profile-main h2{ 
+font-size:1.05rem; 
+margin-bottom:8px; 
+text-transform:uppercase; /* Mayúsculas en subtítulos */ 
+} 
+/* Experiencia */ 
+.experience .job{ 
+margin-bottom:12px; 
+padding:12px; 
+border-left:4px solid rgba(178,34,34,0.2); /* Línea roja lateral */ 
+border-radius:6px; 
+} 
+.experience .job h3{font-size:1rem;margin-bottom:4px} 
+.experience .job .company{color:var(--muted);font-weight:600;margin
+bottom:6px} 
+.experience .job .dates{font-size:0.85rem;color:var(--muted);margin
+bottom:8px} 
+.experience .job ul{list-style:disc;margin-left:18px} 
+/* Educación */ 
+.education .edu-item{padding:8px 0;border-bottom:1px dashed 
+rgba(0,0,0,0.1)} 
+.education .edu-item strong{display:block} 
+.tech-stack{ 
+margin-top:12px; 
+padding:12px; 
+background:rgba(178,34,34,0.02); /* Fondo suave rojo */ 
+border-radius:8px; 
+} 
+.tech-item{margin-bottom:14px;} 
+.tech-label{font-weight:600;display:block;margin
+bottom:6px;color:#111827;} 
+.tech-bar{ 
+height:22px; 
+border-radius:12px; 
+background:#e5e7eb; /* Gris claro */ 
+overflow:hidden; 
+} 
+.tech-fill{ 
+height:100%; 
+display:flex;align-items:center;justify-content:flex-end; 
+font-size:0.8rem;font-weight:700;color:#fff; 
+padding-right:8px;border-radius:12px; 
+} 
+.tech-bar.frontend .tech-fill{ 
+background: linear-gradient(90deg, #B22222, #d64545, #ff6a6a); /* 
+Gradiente rojo frontend */ 
+} 
+.tech-bar.backend .tech-fill{ 
+background: linear-gradient(90deg, #333333, #555555, #777777); /* 
+Gradiente gris backend */ 
+}  
+.projects ul{list-style:circle;margin-left:18px} 
+.actions{display:flex;gap:12px;margin-top:8px} 
+.btn{ 
+  padding:10px 14px; 
+  border-radius:8px; 
+  background:var(--accent); /* Fondo rojo */ 
+  color:white; 
+  border:none; 
+  cursor:pointer; 
+  font-weight:600; 
+} 
+.btn:hover{background:var(--accent-dark);} /* Hover más oscuro */ 
+.btn.outline{ 
+  background:transparent; 
+  color:var(--accent); 
+  border:2px solid rgba(178,34,34,0.3); /* Borde rojo */ 
+} 
+.references{ 
+  margin-top:18px; 
+  padding:16px; 
+  background:rgba(0,0,0,0.02); /* Fondo gris suave */ 
+  border-radius:8px; 
+  font-size:0.95rem; 
+  color:var(--muted); 
+} 
+.references a{color:var(--accent);text-decoration:underline} 
